@@ -1,6 +1,6 @@
 /* eslint-disable */
-// Sinh dữ liệu demo KosumiApp (ngành xưởng đúc). Chạy: node scripts/gen-demo.js
-// Xuất ra file demo_data.sql ở thư mục gốc. UUID literal => liên kết FK chắc chắn.
+// Sinh dữ liệu demo KosumiApp (ngành xưởng đúc). Chạy: node backend/database/demo/gen-demo.js
+// Xuất ra file demo_data.sql cùng thư mục với script này. UUID literal => liên kết FK chắc chắn.
 const { randomUUID } = require('crypto');
 const fs = require('fs');
 const path = require('path');
@@ -255,7 +255,7 @@ sql += `--       ${quotes.length} quotes, ${quoteItems.length} items, ${paySteps
 sql += `--       ${tasks.length} tasks, ${assigns.length} assignments, ${ts.length} timesheets.\n`;
 sql += `-- =========================================================================\n`;
 
-const outPath = path.join(__dirname, '..', 'demo_data.sql');
+const outPath = path.join(__dirname, 'demo_data.sql');
 fs.writeFileSync(outPath, sql, 'utf8');
 console.log('Đã ghi', outPath);
 console.log('Records:', { sites: sites.length, customers: customers.length, contacts: contacts.length, workers: workers.length, projects: projects.length, quotes: quotes.length, quoteItems: quoteItems.length, paySteps: paySteps.length, tasks: tasks.length, assigns: assigns.length, timesheets: ts.length });

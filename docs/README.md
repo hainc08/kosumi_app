@@ -1,21 +1,23 @@
-# Kosumi Management Web App — Documentation Index
+# Kosumi App — Tài liệu
 
-## Current Status
+## Trạng thái
 
-| Phase | Owner | Status | Key Artifact |
-| :--- | :--- | :--- | :--- |
-| **Phase 0: Business Discovery** | `kosumi-ba` | `NOT STARTED` | `docs/specs/00-overview.md`, `docs/specs/rbac-matrix.md` |
-| **Phase 1: Tech Stack & Architecture** | `kosumi-architect` | `PENDING PHASE 0` | `docs/adr/0001-tech-stack.md`, `docs/architecture/system-design.md` |
-| **Phase 2: Project Bootstrap** | `kosumi-fullstack-dev` | `PENDING PHASE 1` | Locked stack in `AGENTS.md`, initial scaffold |
-| **Phase 3+: Feature Delivery** | Full Team | `PENDING PHASE 2` | Feature specs, implementation, QA audits |
+App đã chạy trên server (dữ liệu demo). Đang ở giai đoạn phát triển tính năng (Phase 3+). Lộ trình hiện tại:
 
-## Directory Structure
+1. Dọn dẹp project
+2. Dashboard tổng quan
+3. Module khách hàng
+4. Đăng nhập + phân quyền (RBAC)
+5. Module đơn hàng (liên kết báo giá và nhân công)
 
-- `docs/specs/` — Product requirements, RBAC matrix, and per-feature specifications (template: [TEMPLATE.md](./specs/TEMPLATE.md))
-- `docs/adr/` — Architecture Decision Records (template: [TEMPLATE.md](./adr/TEMPLATE.md))
-- `docs/architecture/` — System design, ERD, and API contracts
+## Thư mục
 
-## How to Start
-
-1. **Bước 1 (Mô tả nghiệp vụ)**: Chia sẻ mô hình kinh doanh, các phân hệ cần quản lý và vai trò nhân sự của Kosumi để kích hoạt skill `kosumi-discovery` cùng `kosumi-ba`.
-2. **Bước 2 (Chốt Tech Stack & Kiến trúc)**: Kích hoạt skill `kosumi-architecture-adr` cùng `kosumi-architect` để so sánh các phương án công nghệ và chốt ADR đầu tiên.
+- `specs/` — Đặc tả nghiệp vụ, ma trận phân quyền, spec từng tính năng (mẫu: [TEMPLATE.md](./specs/TEMPLATE.md))
+- `adr/` — Quyết định kiến trúc (mẫu: [TEMPLATE.md](./adr/TEMPLATE.md))
+- `architecture/` — Thiết kế hệ thống, ERD, API contract
+- `deploy/` — Hướng dẫn deploy Plesk Mắt Bão
+- `archive/` — Tài liệu cũ, chỉ để tham khảo:
+  - `workshop_pro_spec.md` — spec gốc của app (tên cũ WorkShop Pro)
+  - `design/` — design system và component library gốc
+  - `superpowers/` — các spec/plan đã làm trước đây
+  - `MEMO.md`, `FIXES.md`, `review/` — ghi chú yêu cầu thay đổi và các lỗi đã sửa
