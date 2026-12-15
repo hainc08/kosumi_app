@@ -1,50 +1,81 @@
 .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px; }
 
-.dash-split { display: grid; grid-template-columns: 2fr 1fr; gap: 12px; align-items: start; }
+.dash-split { display: grid; grid-template-columns: 2fr 1fr; gap: 12px; align-items: start; margin-bottom: 16px; }
+.dash-split--even { grid-template-columns: 1fr 1fr; }
 .dash-col { display: flex; flex-direction: column; gap: 12px; }
 
-.dash-card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); }
+.dash-card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); overflow: hidden; }
 .dash-card--pad { padding: 14px 16px; }
 .dash-card__title { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--color-text);
   padding: 12px 16px; border-bottom: 1px solid var(--color-border); }
 
-/* timeline */
-.dash-timeline { list-style: none; margin: 0; padding: 12px 16px; display: flex; flex-direction: column; gap: 0; }
-.dash-tl { display: flex; gap: 10px; position: relative; padding-bottom: 14px; }
-.dash-tl:not(:last-child)::before { content: ''; position: absolute; left: 4px; top: 14px; bottom: 0; width: 1.5px; background: var(--color-border); }
-.dash-tl__dot { width: 9px; height: 9px; border-radius: 50%; margin-top: 3px; flex-shrink: 0; z-index: 1; border: 2px solid var(--color-surface); }
-.dash-tl__dot--done { background: var(--color-green); }
-.dash-tl__dot--pending { background: var(--color-amber); }
-.dash-tl__dot--open { background: var(--color-blue); }
-.dash-tl__title { font-size: 12px; font-weight: 500; color: var(--color-text); line-height: 1.4; }
-.dash-tl__time { font-size: 11px; color: var(--color-text-3); margin-top: 1px; }
+.dash-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.dash-head .dash-mini-title { margin-bottom: 0; }
+.dash-mini-title { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--color-text); margin-bottom: 10px; }
+.dash-muted { font-size: 11px; color: var(--color-text-3); font-weight: 400; }
+.dash-nowrap { white-space: nowrap; }
 
-.dash-mini-title { font-size: 12px; font-weight: 600; color: var(--color-text); margin-bottom: 10px; }
+.dash-link { font-size: 12px; font-weight: 500; color: var(--color-blue); text-decoration: none; }
+.dash-link:hover { text-decoration: underline; }
+.dash-link--right { margin-left: auto; }
+
+.dash-tabs { display: inline-flex; border: 1px solid var(--color-border); border-radius: var(--radius-md); overflow: hidden; }
+.dash-tabs button { font: inherit; font-size: 11px; padding: 4px 10px; border: 0; background: var(--color-surface); color: var(--color-text-2); cursor: pointer; }
+.dash-tabs button + button { border-left: 1px solid var(--color-border); }
+.dash-tabs button.is-active { background: var(--color-blue-light); color: var(--color-blue-text); font-weight: 600; }
+
+/* thanh tỉ lệ báo giá */
+.dash-bars { list-style: none; margin: 0; padding: 0; }
 .dash-bar { margin-bottom: 10px; }
 .dash-bar:last-child { margin-bottom: 0; }
-.dash-bar__top { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px; color: var(--color-text-2); }
+.dash-bar__top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; margin-bottom: 4px; color: var(--color-text-2); }
+
+.dash-foot { font-size: 12px; color: var(--color-text-2); margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--color-border); }
+.dash-foot--pad { margin-top: 0; padding: 10px 16px; background: var(--color-surface-2); }
+
+/* bảng dự án */
+.dash-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.dash-table th { text-align: left; font-weight: 500; color: var(--color-text-3); font-size: 11px; padding: 8px 16px; background: var(--color-surface-2); border-bottom: 1px solid var(--color-border); }
+.dash-table td { padding: 8px 16px; border-bottom: 1px solid var(--color-border); vertical-align: middle; color: var(--color-text); }
+.dash-table td > div + .badge { margin-top: 3px; }
+.dash-table tr:last-child td { border-bottom: 0; }
+.dash-table__name { font-weight: 500; }
+.dash-progress { min-width: 110px; }
 
 .dash-stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 .dash-stat { background: var(--color-surface-2); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: 12px; text-align: center; }
 .dash-stat__val { font-size: 22px; font-weight: 700; }
 .dash-stat__label { font-size: 11px; color: var(--color-text-3); margin-top: 2px; }
 
-.dash-empty { font-size: 12px; color: var(--color-text-3); padding: 12px 0; text-align: center; }
+/* top khách hàng */
+.dash-rank { list-style: none; margin: 0; padding: 4px 16px; }
+.dash-rank__row { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--color-border); font-size: 13px; }
+.dash-rank__row:first-child { border-top: none; }
+.dash-rank__no { width: 22px; height: 22px; border-radius: 50%; background: var(--color-purple-light); color: var(--color-purple-text);
+  font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.dash-rank__name { flex: 1; min-width: 0; color: var(--color-text); }
 
-/* Mobile: xếp 2 cột dashboard thành 1 cột cho dễ đọc */
-@media (max-width: 768px) {
-  .dash-split { grid-template-columns: 1fr; }
+/* công nhân theo hạng mục */
+.dash-alloc { list-style: none; margin: 0; padding: 4px 16px; display: flex; flex-direction: column; }
+.dash-alloc__row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid var(--color-border); }
+.dash-alloc__row:first-child { border-top: none; }
+.dash-alloc__path { font-size: 13px; color: var(--color-text); }
+.dash-alloc__sep { color: var(--color-text-3); }
+.dash-alloc__count { font-size: 13px; color: var(--color-purple); white-space: nowrap; }
+
+.dash-empty { font-size: 12px; color: var(--color-text-3); padding: 16px; text-align: center; list-style: none; }
+
+.rev-chart { width: 100%; height: auto; display: block; }
+.rev-chart__axis { stroke: var(--color-border); stroke-width: 1; }
+.rev-chart__lbl { fill: var(--color-text-3); font-size: 10px; }
+
+@media (max-width: 1100px) {
+  .kpi-row { grid-template-columns: repeat(2, 1fr); }
 }
-
-/* ── Gói 6: KPI sections + allocation + chart ── */
-.dash-grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-bottom:16px; }
-@media (max-width:900px){ .dash-grid3 { grid-template-columns:1fr; } }
-.dash-alloc { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; }
-.dash-alloc__row { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:8px 0; border-top:1px solid var(--color-border); }
-.dash-alloc__row:first-child { border-top:none; }
-.dash-alloc__path { font-size:13px; color:var(--color-text-1); }
-.dash-alloc__sep { color:var(--color-text-3); }
-.dash-alloc__count { font-size:13px; color:var(--color-purple); white-space:nowrap; }
-.rev-chart { width:100%; height:auto; display:block; }
-.rev-chart__axis { stroke:var(--color-border); stroke-width:1; }
-.rev-chart__lbl { fill:var(--color-text-3); font-size:10px; }
+@media (max-width: 900px) {
+  .dash-split, .dash-split--even { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .kpi-row { grid-template-columns: 1fr; }
+  .dash-table th:nth-child(3), .dash-table td:nth-child(3) { display: none; }
+}

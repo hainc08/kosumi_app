@@ -11,6 +11,7 @@ import { QuotesModule } from './modules/quotes/quotes.module'
 import { TasksModule } from './modules/tasks/tasks.module'
 import { TimesheetModule } from './modules/timesheet/timesheet.module'
 import { LogsModule } from './modules/logs/logs.module'
+import { DashboardModule } from './modules/dashboard/dashboard.module'
 
 @Module({
   imports: [
@@ -46,6 +47,7 @@ import { LogsModule } from './modules/logs/logs.module'
     TasksModule,
     TimesheetModule,
     LogsModule,
+    DashboardModule,
   ],
 })
 export class AppModule {}
