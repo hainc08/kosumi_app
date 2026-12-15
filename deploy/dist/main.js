@@ -15,7 +15,7 @@ async function bootstrap() {
     app.useGlobalPipes(new common_1.ValidationPipe({ whitelist: true, transform: true }));
     app.useGlobalInterceptors(new logging_interceptor_1.LoggingInterceptor(), new response_interceptor_1.ResponseInterceptor());
     app.useGlobalFilters(new http_exception_filter_1.HttpExceptionFilter());
-    const cfg = new swagger_1.DocumentBuilder().setTitle('WorkShop Pro API').setVersion('1.0').build();
+    const cfg = new swagger_1.DocumentBuilder().setTitle('Kosumi API').setVersion('1.0').build();
     swagger_1.SwaggerModule.setup('api/docs', app, swagger_1.SwaggerModule.createDocument(app, cfg));
     const port = process.env.PORT ?? 3000;
     await app.listen(port);

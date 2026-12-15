@@ -7,7 +7,7 @@ trigger: always_on
 ## Execution Discipline
 
 - **Single Source of Truth**: Treat `docs/specs/` and `docs/adr/` as authoritative. If code conflicts with an approved spec or ADR, stop and flag the conflict instead of silently guessing.
-- **No Unrequested Scaffolding**: Before Phase 2 (Bootstrap), only create or edit files under `docs/` and `.agents/`.
+- **No Unrequested Scaffolding**: Only touch the modules and files the task needs. Do not add new frameworks or top-level folders without an approved ADR.
 - **Deterministic Verification**: Never claim a change works without running the relevant verification command (typecheck, lint, unit/integration test, or browser verification) and reporting the exact result.
 - **Explicit Blockers**: If a requirement is ambiguous and materially changes data modeling, permissions, or UX, stop and ask concise clarifying questions (max 3 at a time) before writing code.
 

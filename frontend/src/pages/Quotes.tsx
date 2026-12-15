@@ -70,7 +70,7 @@ export default function QuotesPage() {
     setRejectTarget(null); setRejectReason('')
   }
 
-  // Nút hành động theo trạng thái (khớp workshop_pro.html) — chặn nổi bọt để không mở drawer.
+  // Nút hành động theo trạng thái (khớp mẫu thiết kế gốc) — chặn nổi bọt để không mở drawer.
   const ActBtn = ({ title, color, onClick, children }: {
     title: string; color?: string; onClick: () => void; children: React.ReactNode
   }) => (

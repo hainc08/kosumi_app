@@ -1,11 +1,11 @@
 # Kosumi Management Web App (`kosumi_app`) — Agent Constitution
 
-> **Project Phase**: Phase 0 — Discovery & Architecture (Business spec and tech stack are NOT locked yet).
+> **Project Phase**: Phase 3 — Feature delivery on an existing, deployed app. The tech stack is locked (see below).
 > **Language**: MUST communicate with the user in Vietnamese unless the user writes in another language. Keep code identifiers, file paths, commit messages, and technical symbols in English.
 
 ## Hard Rules (MUST / NEVER)
 
-1. **Spec Before Code**: NEVER scaffold application code, install frameworks, or design database tables until the user approves `docs/specs/00-overview.md` and `docs/adr/0001-tech-stack.md`.
+1. **Spec Before Code**: For a new module or a schema change, write or update a spec in `docs/specs/` and get user approval before coding. NEVER swap frameworks or add a new stack component without an approved ADR.
 2. **Evidence Over Assumptions**: State only what you can verify from workspace files or tool output. Label any unconfirmed assumption as `[ASSUMPTION]` and any open requirement as `[TBD]`. NEVER invent business rules, API endpoints, roles, or tech stack decisions.
 3. **Human Approval Gates**: MUST stop and ask for explicit user approval before:
    - Deleting files or directories
@@ -18,8 +18,15 @@
 ## Current Project State
 
 - **Repository**: `kosumi_app` (Management Web Application for Kosumi Company)
-- **Business Spec**: `[TBD]` — run skill `kosumi-discovery` with subagent `kosumi-ba` first.
-- **Tech Stack**: `[TBD]` — run skill `kosumi-architecture-adr` with subagent `kosumi-architect` after discovery.
+- **Business Spec**: Existing modules are described in `docs/archive/workshop_pro_spec.md` (historical). New specs go in `docs/specs/`.
+- **Tech Stack (locked)**:
+  - Backend: NestJS 11, TypeORM 0.3 (`synchronize: false`, migrations only), MariaDB 10.11, Swagger at `/api/docs`, global prefix `api`.
+  - Frontend: React 18, Vite 5, React Query 5, Zustand, React Hook Form + zod, Vanilla CSS (tokens in `frontend/src/styles/tokens.css`).
+  - Deploy: Plesk (Mat Bao). `scripts/build-deploy.ps1` rebuilds `deploy/` (committed), server runs `git pull`. Never edit `deploy/` by hand.
+- **Directory Layout**: `backend/src/modules/*` (feature modules), `backend/src/database/{migrations,seeds}`, `backend/database/demo` (demo SQL), `frontend/src/{pages,components,api,hooks,store,utils}`, `frontend/tests`, `docs/`.
+- **Canonical Commands**:
+  - Backend: `npm run start:dev`, `npm run build`, `npx jest --testPathIgnorePatterns e2e` (unit), `npm run test:e2e` (needs MariaDB), `npm run migration:run`, `npm run seed`.
+  - Frontend: `npm run dev`, `npm run build` (includes typecheck), `npm test`, `npm run lint`.
 - **Canonical Docs**:
   - `docs/README.md` — Documentation index & phase tracker
   - `docs/specs/` — Business requirements, RBAC matrix, feature specs
@@ -58,4 +65,4 @@ Phase 2 (Bootstrap)     -> Lock stack in AGENTS.md -> Scaffold repo cleanly
 Phase 3+ (Features)     -> kosumi-feature-delivery (BA -> Dev/UI -> QA Reviewer -> Browser check)
 ```
 
-> Once `docs/adr/0001-tech-stack.md` is approved, update this file's **Current Project State** with the locked stack, canonical commands (`dev`, `build`, `lint`, `typecheck`, `test`), and directory layout.
+> Phases 0–2 are done in practice: the app already runs in production with demo data. New work follows Phase 3+.

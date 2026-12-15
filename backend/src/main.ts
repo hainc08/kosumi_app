@@ -15,7 +15,7 @@ async function bootstrap() {
   // Thứ tự: LoggingInterceptor (ngoài) bọc ResponseInterceptor (trong) → log thấy payload cuối.
   app.useGlobalInterceptors(new LoggingInterceptor(), new ResponseInterceptor())
   app.useGlobalFilters(new HttpExceptionFilter())
-  const cfg = new DocumentBuilder().setTitle('WorkShop Pro API').setVersion('1.0').build()
+  const cfg = new DocumentBuilder().setTitle('Kosumi API').setVersion('1.0').build()
   SwaggerModule.setup('api/docs', app, SwaggerModule.createDocument(app, cfg))
   const port = process.env.PORT ?? 3000
   await app.listen(port)

@@ -42,3 +42,11 @@ Thumbs.db
 
 # Playwright MCP artifacts
 .playwright-mcp/
+
+# Cấu hình cá nhân của agent / công cụ (không commit)
+.claude/settings.local.json
+.superpowers/
+
+# Khóa & chứng chỉ
+*.pem
+*.key
