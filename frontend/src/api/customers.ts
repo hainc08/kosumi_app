@@ -19,7 +19,7 @@ function nextCustomerCode(existing: string[]): string {
 function buildContacts(customerId: string, raw: CreateCustomerDto['contacts']): CustomerContact[] {
   const list = raw ?? []
   return list.map((c, i) => ({
-    id: nextId('ct'), customerId, fullName: c.fullName, title: c.title ?? null,
+    id: c.id ?? nextId('ct'), customerId, fullName: c.fullName, title: c.title ?? null,
     phone: c.phone ?? null, email: c.email ?? null, isPrimary: i === 0, sortOrder: i,
   }))
 }

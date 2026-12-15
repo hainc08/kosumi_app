@@ -233,7 +233,7 @@ export interface CreateCustomerDto {
   defaultWarrantyNote?: string
   defaultSpecialNote?:  string
   notes?:               string
-  contacts?:            Omit<CustomerContact, 'id' | 'customerId'>[]
+  contacts?:            (Omit<CustomerContact, 'id' | 'customerId'> & { id?: string })[]
 }
 
 // ─── PROJECT ─────────────────────────────────────────────────────────────────

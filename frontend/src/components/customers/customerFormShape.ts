@@ -1,7 +1,8 @@
 import { z } from 'zod'
 import type { Customer, CustomerType, CreateCustomerDto } from '@/types'
 
-export interface ContactRow { fullName: string; title: string; phone: string; email: string }
+/** contactId: id người liên hệ đã lưu (không đặt tên `id` vì useFieldArray dùng `id` làm key riêng). */
+export interface ContactRow { contactId?: string; fullName: string; title: string; phone: string; email: string }
 export interface CustomerFormShape {
   name: string
   type: CustomerType
@@ -37,6 +38,7 @@ export const customerSchema = z.object({
   defaultWarrantyNote: z.string(),
   defaultSpecialNote: z.string(),
   contacts: z.array(z.object({
+    contactId: z.string().optional(),
     fullName: z.string().min(1, 'Nhập họ tên'),
     title: z.string(),
     phone: z.string(),
@@ -59,7 +61,7 @@ export function customerToForm(c: Customer): CustomerFormShape {
     defaultPaymentTerms: c.defaultPaymentTerms, defaultWarrantyNote: c.defaultWarrantyNote ?? '',
     defaultSpecialNote: c.defaultSpecialNote ?? '',
     contacts: (c.contacts ?? []).map((ct) => ({
-      fullName: ct.fullName, title: ct.title ?? '', phone: ct.phone ?? '', email: ct.email ?? '',
+      contactId: ct.id, fullName: ct.fullName, title: ct.title ?? '', phone: ct.phone ?? '', email: ct.email ?? '',
     })),
   }
 }
@@ -72,7 +74,9 @@ export function formToCreateDto(v: CustomerFormShape): CreateCustomerDto {
     defaultPaymentTerms: v.defaultPaymentTerms,
     defaultWarrantyNote: v.defaultWarrantyNote || undefined, defaultSpecialNote: v.defaultSpecialNote || undefined,
     notes: v.notes || undefined,
+    // Gửi kèm id người liên hệ cũ để backend sửa tại chỗ (giữ liên kết với báo giá).
     contacts: v.contacts.map((c, i) => ({
+      ...(c.contactId ? { id: c.contactId } : {}),
       fullName: c.fullName, title: c.title || null, phone: c.phone || null, email: c.email || null,
       isPrimary: i === 0, sortOrder: i,
     })),

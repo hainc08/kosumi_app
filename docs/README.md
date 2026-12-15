@@ -16,6 +16,7 @@ App đã chạy trên server (dữ liệu demo). Đang ở giai đoạn phát tr
 - `adr/` — Quyết định kiến trúc (mẫu: [TEMPLATE.md](./adr/TEMPLATE.md))
 - `architecture/` — Thiết kế hệ thống, ERD, API contract
 - `deploy/` — Hướng dẫn deploy Plesk Mắt Bão
+- `tasks/` — Đề bài giao cho agent (vd Antigravity), kèm tiêu chí xong
 - `archive/` — Tài liệu cũ, chỉ để tham khảo:
   - `workshop_pro_spec.md` — spec gốc của app (tên cũ WorkShop Pro)
   - `design/` — design system và component library gốc
