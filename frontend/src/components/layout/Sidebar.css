@@ -9,7 +9,7 @@
   color: var(--sidebar-text); font-size: 12px; min-height: 36px; }
 .sidebar__item:hover { background: var(--sidebar-hover); }
 .sidebar__item--active { background: var(--sidebar-active); color: #fff; }
-.sidebar__item--soon { opacity: .5; }
+.sidebar__item--soon { opacity: 1; }
 .sidebar__user { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-top: 1px solid var(--sidebar-hover); }
 .sidebar__avatar { width: 30px; height: 30px; border-radius: 50%; background: var(--color-blue); color: #fff;
   display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; flex-shrink: 0; }
