@@ -1,0 +1,15 @@
+.modal__overlay { position: fixed; inset: 0; background: rgba(15,23,42,0.4); display: flex;
+  align-items: flex-start; justify-content: center; padding: 4vh 16px; z-index: 50; animation: fade-in 200ms ease; overflow-y: auto; }
+.modal { background: var(--color-surface); border-radius: var(--radius-lg); box-shadow: var(--shadow-modal);
+  display: flex; flex-direction: column; max-height: 88vh; animation: modal-in 200ms ease; margin: auto; }
+.modal--md { width: var(--modal-w); } .modal--lg { width: var(--modal-lg-w); } .modal--xl { width: var(--modal-xl-w); max-height: 92vh; }
+.modal__header { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; border-bottom: 1px solid var(--color-border); }
+.modal__title { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; }
+.modal__close { border: none; background: none; color: var(--color-text-3); display: inline-flex; cursor: pointer; border-radius: var(--radius-sm); padding: 3px; transition: background .15s; }
+.modal__close:hover { background: var(--color-surface-2); color: var(--color-text); }
+.modal__body { padding: 20px; overflow-y: auto; }
+.modal--xl .modal__body { padding: 24px 28px; }
+.modal__footer { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 20px; border-top: 1px solid var(--color-border); }
+.modal--xl .modal__footer { padding: 14px 28px; }
+@keyframes modal-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }

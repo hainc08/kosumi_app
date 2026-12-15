@@ -1,0 +1,38 @@
+.pd-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.pd-name { font-size: 15px; font-weight: 600; }
+.pd-code { font-size: 11px; color: var(--color-text-3); margin-top: 2px; }
+.pd-progress { background: var(--color-surface-2); border-radius: var(--radius-md); padding: 12px; margin-bottom: 8px; }
+.pd-progress__top { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 8px; }
+.pd-section { font-size: 11px; font-weight: 600; text-transform: uppercase; color: var(--color-text-3);
+  margin: 18px 0 8px; padding-bottom: 6px; border-bottom: 1px solid var(--color-border); }
+.pd-row { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; font-size: 12px; }
+.pd-row__label { color: var(--color-text-3); }
+.pd-row__value { color: var(--color-text); text-align: right; }
+.pd-row__value .badge { margin-left: 6px; }
+.pd-note { margin-top: 18px; font-size: 11px; color: var(--color-text-3); font-style: italic; }
+
+/* ─── Hạng mục công việc ─── */
+.pd-tasks-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 18px 0 8px; }
+.pd-section--inline { display: inline-flex; align-items: center; gap: 5px; margin: 0; padding: 0; border: none; }
+.pd-tasks-empty { font-size: 12px; color: var(--color-text-3); line-height: 1.5; padding: 8px 0; }
+.pd-tg { margin-bottom: 10px; }
+.pd-tg__name { font-size: 11px; font-weight: 600; color: var(--color-text-2); margin: 8px 0 4px;
+  text-transform: uppercase; letter-spacing: 0.02em; }
+.pd-task { display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 7px 10px; border: 1px solid var(--color-border); border-radius: var(--radius-md); margin-bottom: 5px; background: var(--color-surface); }
+.pd-task__main { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.pd-task__title { font-size: 12px; color: var(--color-text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pd-task__workers { display: flex; gap: -4px; flex-shrink: 0; }
+.pd-task__av { width: 22px; height: 22px; border-radius: 50%; color: #fff; font-size: 9px; font-weight: 600;
+  display: inline-flex; align-items: center; justify-content: center; border: 2px solid var(--color-surface); margin-left: -6px; }
+.pd-task__av:first-child { margin-left: 0; }
+
+/* ── Hành động hạng mục (Gói 5) ── */
+.pd-task__head-right { display:flex; align-items:center; gap:6px; }
+.pd-task__btn { display:inline-flex; align-items:center; justify-content:center; width:24px; height:24px; border-radius:6px; border:1px solid var(--color-border); background:none; cursor:pointer; }
+.pd-task__btn--done { color:var(--color-green); border-color:var(--color-green); }
+.pd-task__btn--done:hover { background:var(--color-green); color:#fff; }
+.pd-task__btn--cancel { color:var(--color-red); border-color:var(--color-red); }
+.pd-task__btn--cancel:hover { background:var(--color-red); color:#fff; }
+.pd-task__meta { display:flex; align-items:center; gap:10px; margin-top:6px; }
+.pd-task__time { font-size:12px; color:var(--color-text-2); font-weight:600; }

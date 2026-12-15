@@ -1,0 +1,55 @@
+.cell-quote__title {
+  font-weight: 600;
+  color: var(--text);
+  font-size: 13px;
+  margin-bottom: 2px;
+}
+
+.cell-quote__code {
+  font-size: 11px;
+  color: var(--text-3);
+}
+
+.cell-quote__proj {
+  font-size: 12px;
+  color: var(--text);
+}
+
+.cell-quote__cust {
+  font-size: 11px;
+  color: var(--text-3);
+}
+
+.td-main {
+  font-weight: 600;
+}
+
+.td-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.act-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  cursor: pointer;
+  color: var(--color-text-3);
+  transition: all 0.2s;
+}
+
+.act-btn:hover {
+  background: var(--color-surface-2);
+  color: var(--color-blue);
+}
+
+.act-btn.del:hover {
+  color: var(--color-red);
+  background: #FEE2E2;
+}
+
+.cell-quote__num { font-weight: 600; color: var(--blue); }

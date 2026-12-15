@@ -1,0 +1,11 @@
+{
+  "name": "kosumi-agents",
+  "displayName": "Kosumi Dev Team Agents",
+  "version": "1.0.0",
+  "description": "Specialized subagent team for discovering, architecting, building, designing, and auditing the Kosumi management web application.",
+  "suggestedPrompts": [
+    "Khởi chạy giai đoạn Discovery cùng kosumi-ba để mô tả nghiệp vụ hệ thống quản lý Kosumi",
+    "Tư vấn và chốt Tech Stack + kiến trúc hệ thống cùng kosumi-architect",
+    "Kiểm tra chất lượng code, bảo mật RBAC và acceptance criteria cùng kosumi-qa-reviewer"
+  ]
+}
