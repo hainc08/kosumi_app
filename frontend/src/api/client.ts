@@ -6,7 +6,13 @@ const DEFAULT_DELAY = 250
  * Deep-clone để consumer không vô tình mutate in-memory store.
  */
 export function mockRequest<T>(resolver: () => T, delayMs: number = DEFAULT_DELAY): Promise<T> {
-  return new Promise((resolve) => {
-    setTimeout(() => resolve(structuredClone(resolver())), delayMs)
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      try {
+        resolve(structuredClone(resolver()))
+      } catch (err) {
+        reject(err)
+      }
+    }, delayMs)
   })
 }

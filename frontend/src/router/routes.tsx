@@ -5,6 +5,7 @@ import DashboardPage from '@/pages/Dashboard'
 import SitesPage from '@/pages/Sites'
 import WorkersPage from '@/pages/Workers'
 import CustomersPage from '@/pages/Customers'
+import CustomerDetailPage from '@/pages/CustomerDetail'
 import ProjectsPage from '@/pages/Projects'
 import QuotesPage from '@/pages/Quotes'
 import QuotePreviewPage from '@/pages/QuotePreview'
@@ -18,6 +19,7 @@ export const router = createBrowserRouter([
       { index: true, element: <Navigate to="/dashboard" replace /> },
       { path: 'dashboard', element: <DashboardPage /> },
       { path: 'customers', element: <CustomersPage /> },
+      { path: 'customers/:id', element: <CustomerDetailPage /> },
       { path: 'sites', element: <SitesPage /> },
       { path: 'workers', element: <WorkersPage /> },
       { path: 'projects', element: <ProjectsPage /> },
