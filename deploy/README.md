@@ -131,7 +131,9 @@ LOG_VIEW_TOKEN=<chuỗi-bí-mật-tự-đặt>
 
 Site Node.js trên Hostinger tự deploy mỗi khi nhánh `main` có commit mới (Git auto-deploy trong hPanel).
 Cài đặt build: Root directory `deploy`, Output directory `dist`, Entry file `main.js`, Node 22.
-Hostinger không build lại code: luôn chạy `./scripts/build-deploy.ps1` và commit `deploy/` trước khi merge vào `main`.
+Hostinger không build lại code mà chạy bản build trong `deploy/`. GitHub Action `Build deploy/` tự chạy
+`scripts/build-deploy.sh` trên mỗi PR vào `main` và commit `deploy/` mới vào nhánh của PR, nên chỉ cần đợi
+Action xanh rồi merge. Muốn build tay trên Windows thì vẫn dùng `./scripts/build-deploy.ps1`.
 
 Biến môi trường đặt trong hPanel (không dùng file `.env`): `DATABASE_HOST=127.0.0.1`, `DATABASE_PORT`,
 `DATABASE_USER`, `DATABASE_PASSWORD`, `DATABASE_NAME`, `NODE_ENV`, `TZ`, `LOG_*`, cùng 2 cờ khởi tạo DB:
