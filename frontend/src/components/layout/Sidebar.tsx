@@ -8,9 +8,9 @@ import './Sidebar.css'
 
 interface NavItem { to: string; label: string; icon: React.ReactNode; group: string; ready: boolean }
 const NAV: NavItem[] = [
-  { to: '/dashboard', label: 'Dashboard', icon: <IconLayoutDashboard size={17} />, group: 'Tổng quan', ready: false },
+  { to: '/dashboard', label: 'Dashboard', icon: <IconLayoutDashboard size={17} />, group: 'Tổng quan', ready: true },
   { to: '/customers', label: 'Khách hàng', icon: <IconUsersGroup size={17} />, group: 'Quản lý', ready: true },
-  { to: '/sites', label: 'Công trường / Xưởng', icon: <IconBuildingFactory2 size={17} />, group: 'Quản lý', ready: false },
+  { to: '/sites', label: 'Công trường / Xưởng', icon: <IconBuildingFactory2 size={17} />, group: 'Quản lý', ready: true },
   { to: '/workers', label: 'Nhân viên', icon: <IconUsers size={17} />, group: 'Quản lý', ready: true },
   { to: '/projects', label: 'Dự án', icon: <IconBuilding size={17} />, group: 'Quản lý', ready: true },
   { to: '/quotes', label: 'Báo giá', icon: <IconFileInvoice size={17} />, group: 'Quản lý', ready: true },

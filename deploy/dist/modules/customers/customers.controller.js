@@ -19,15 +19,18 @@ const customers_service_1 = require("./customers.service");
 const create_customer_dto_1 = require("./dto/create-customer.dto");
 const update_customer_dto_1 = require("./dto/update-customer.dto");
 const query_customer_dto_1 = require("./dto/query-customer.dto");
+const update_customer_status_dto_1 = require("./dto/update-customer-status.dto");
 let CustomersController = class CustomersController {
     svc;
     constructor(svc) {
         this.svc = svc;
     }
     findAll(q) { return this.svc.findAll(q); }
+    history(id) { return this.svc.history(id); }
     findOne(id) { return this.svc.findOne(id); }
     create(dto) { return this.svc.create(dto); }
     update(id, dto) { return this.svc.update(id, dto); }
+    setStatus(id, dto) { return this.svc.updateStatus(id, dto.status); }
     remove(id) { return this.svc.remove(id); }
 };
 exports.CustomersController = CustomersController;
@@ -38,6 +41,13 @@ __decorate([
     __metadata("design:paramtypes", [query_customer_dto_1.QueryCustomerDto]),
     __metadata("design:returntype", void 0)
 ], CustomersController.prototype, "findAll", null);
+__decorate([
+    (0, common_1.Get)(':id/history'),
+    __param(0, (0, common_1.Param)('id', common_1.ParseUUIDPipe)),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String]),
+    __metadata("design:returntype", void 0)
+], CustomersController.prototype, "history", null);
 __decorate([
     (0, common_1.Get)(':id'),
     __param(0, (0, common_1.Param)('id', common_1.ParseUUIDPipe)),
@@ -60,6 +70,14 @@ __decorate([
     __metadata("design:paramtypes", [String, update_customer_dto_1.UpdateCustomerDto]),
     __metadata("design:returntype", void 0)
 ], CustomersController.prototype, "update", null);
+__decorate([
+    (0, common_1.Patch)(':id/status'),
+    __param(0, (0, common_1.Param)('id', common_1.ParseUUIDPipe)),
+    __param(1, (0, common_1.Body)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String, update_customer_status_dto_1.UpdateCustomerStatusDto]),
+    __metadata("design:returntype", void 0)
+], CustomersController.prototype, "setStatus", null);
 __decorate([
     (0, common_1.Delete)(':id'),
     __param(0, (0, common_1.Param)('id', common_1.ParseUUIDPipe)),

@@ -68,12 +68,12 @@ sql += multiInsert('sites', ['id', 'code', 'name', 'type', 'industrial_zone', 'a
 
 // ---- 2. CUSTOMERS (15) ----
 const cusNames = ['Phụ Tùng Ô tô VINA', 'Bơm Công Nghiệp Châu Á', 'Mỹ Nghệ Đúc Đồng Ý Yên', 'Cơ Khí Chính Xác Tân Tiến', 'Van & Phụ Kiện Thủy Lực', 'Đúc Gang Miền Nam', 'Thiết Bị Nặng Trường Hải', 'Linh Kiện Tàu Biển Sài Gòn', 'Khuôn Mẫu Kim Loại Đông Á', 'Tượng Đài & Mỹ Thuật Hà Nội', 'Phụ Tùng Máy Nông Nghiệp', 'Kết Cấu Thép Bình Dương', 'Bánh Răng & Trục Vít CNC', 'Đồ Thờ Đồng Truyền Thống', 'Thiết Bị Khai Khoáng Tây Nguyên'];
-const cusTypes = ['business', 'business', 'studio', 'business', 'business', 'business', 'business', 'foreign', 'business', 'studio', 'business', 'business', 'business', 'studio', 'state'];
-const customers = cusNames.map((n, i) => ({ id: randomUUID(), code: 'C-' + pad(i + 1, 3), name: (cusTypes[i] === 'studio' ? 'Cơ sở ' : 'Công ty ') + n, type: cusTypes[i], status: pick(['active', 'active', 'active', 'pending', 'inactive']) }));
+const cusTypes = ['domestic', 'domestic', 'household', 'domestic', 'domestic', 'domestic', 'domestic', 'foreign', 'domestic', 'household', 'domestic', 'domestic', 'domestic', 'household', 'state'];
+const customers = cusNames.map((n, i) => ({ id: randomUUID(), code: 'C-' + pad(i + 1, 3), name: (cusTypes[i] === 'household' ? 'Cơ sở ' : 'Công ty ') + n, type: cusTypes[i], status: pick(['active', 'active', 'active', 'pending', 'inactive']) }));
 sql += '-- 2. CUSTOMERS\n';
 sql += multiInsert('customers', ['id', 'code', 'name', 'type', 'tax_code', 'address', 'website', 'status', 'default_validity_days', 'default_delivery_days', 'default_payment_terms', 'created_at', 'updated_at'],
   customers.map((c) => {
-    const web = c.type === 'studio' ? 'NULL' : esc(c.code.toLowerCase() + '.vn');
+    const web = c.type === 'household' ? 'NULL' : esc(c.code.toLowerCase() + '.vn');
     return `(${esc(c.id)}, ${esc(c.code)}, ${esc(c.name)}, ${esc(c.type)}, ${esc('0' + ri(300000000, 399999999))}, ${esc('KCN, ' + pick(['TP.HCM', 'Bình Dương', 'Đồng Nai', 'Long An', 'Hà Nội', 'Nam Định']))}, ${web}, ${esc(c.status)}, ${pick([10, 15, 30])}, ${pick([30, 45, 60])}, ${esc(pick(['100', '50-50', '30-40-30', '40-60']))}, NOW(), NOW())`;
   }));
 
@@ -111,9 +111,11 @@ for (let i = 1; i <= 100; i++) {
     site: pick(sites).id,
   });
 }
+// Chức vụ cũ → bộ chức vụ hiện tại (khớp migration AlterWorkersPositions).
+const POSITION_NOW = { senior_worker: 'worker', apprentice: 'worker', technician: 'worker', supervisor: 'foreman' };
 sql += '-- 4. WORKERS (100)\n';
 sql += multiInsert('workers', ['id', 'code', 'full_name', 'gender', 'date_of_birth', 'id_number', 'phone', 'position', 'specialty', 'status', 'site_id', 'created_at', 'updated_at'],
-  workers.map((w) => `(${esc(w.id)}, ${esc(w.code)}, ${esc(w.name)}, ${esc(w.gender)}, ${esc(w.dob)}, ${esc(w.idn)}, ${esc(w.phone)}, ${esc(w.pos)}, ${esc(w.specialty)}, ${esc(w.status)}, ${esc(w.site)}, NOW(), NOW())`));
+  workers.map((w) => `(${esc(w.id)}, ${esc(w.code)}, ${esc(w.name)}, ${esc(w.gender)}, ${esc(w.dob)}, ${esc(w.idn)}, ${esc(w.phone)}, ${esc(POSITION_NOW[w.pos] || w.pos)}, ${esc(w.specialty)}, ${esc(w.status)}, ${esc(w.site)}, NOW(), NOW())`));
 
 // ---- 5. WORKER CONTRACTS (1 / worker) ----
 const CT = ['piece_rate', 'official', 'probation'];

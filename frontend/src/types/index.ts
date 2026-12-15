@@ -233,7 +233,55 @@ export interface CreateCustomerDto {
   defaultWarrantyNote?: string
   defaultSpecialNote?:  string
   notes?:               string
-  contacts?:            Omit<CustomerContact, 'id' | 'customerId'>[]
+  contacts?:            (Omit<CustomerContact, 'id' | 'customerId'> & { id?: string })[]
+}
+
+export interface CustomerHistorySummary {
+  projectCount:  number
+  quoteCount:    number
+  revenue:       number
+  pendingTotal:  number
+  lastQuoteDate: string | null
+}
+
+export interface CustomerHistoryProject {
+  id:            string
+  code:          string
+  name:          string
+  status:        ProjectStatus
+  deadline:      string
+  contractValue: number | null
+  progressPct:   number
+}
+
+export interface CustomerHistoryQuote {
+  id:          string
+  code:        string
+  title:       string
+  status:      QuoteStatus
+  quoteDate:   string
+  totalAmount: number
+  projectId:   string
+  projectName: string | null
+  contactName: string | null
+}
+
+export interface CustomerHistory {
+  summary:  CustomerHistorySummary
+  projects: CustomerHistoryProject[]
+  quotes:   CustomerHistoryQuote[]
+}
+
+export type CustomerConflictCode = 'DUPLICATE_TAX_CODE' | 'CONTACT_IN_USE' | 'CUSTOMER_HAS_REFERENCES'
+
+export interface CustomerApiError {
+  statusCode?:   number
+  message:       string
+  error?:        CustomerConflictCode | string
+  existing?:     { id: string; code: string; name: string }
+  quotes?:       string[]
+  projectCount?: number
+  quoteCount?:   number
 }
 
 // ─── PROJECT ─────────────────────────────────────────────────────────────────

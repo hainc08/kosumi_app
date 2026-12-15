@@ -1,6 +1,8 @@
-import { IsBoolean, IsInt, IsNotEmpty, IsOptional, IsString } from 'class-validator'
+import { IsBoolean, IsInt, IsNotEmpty, IsOptional, IsString, IsUUID } from 'class-validator'
 
 export class CreateCustomerContactDto {
+  /** Có id = sửa người liên hệ cũ (giữ liên kết với báo giá); không có id = thêm mới. */
+  @IsOptional() @IsUUID() id?: string
   @IsString() @IsNotEmpty() fullName: string
   @IsOptional() @IsString() title?: string
   @IsOptional() @IsString() phone?: string

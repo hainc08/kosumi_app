@@ -20,6 +20,7 @@ const quotes_module_1 = require("./modules/quotes/quotes.module");
 const tasks_module_1 = require("./modules/tasks/tasks.module");
 const timesheet_module_1 = require("./modules/timesheet/timesheet.module");
 const logs_module_1 = require("./modules/logs/logs.module");
+const dashboard_module_1 = require("./modules/dashboard/dashboard.module");
 let AppModule = class AppModule {
 };
 exports.AppModule = AppModule;
@@ -53,6 +54,7 @@ exports.AppModule = AppModule = __decorate([
             tasks_module_1.TasksModule,
             timesheet_module_1.TimesheetModule,
             logs_module_1.LogsModule,
+            dashboard_module_1.DashboardModule,
         ],
     })
 ], AppModule);

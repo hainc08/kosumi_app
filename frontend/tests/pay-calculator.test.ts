@@ -2,22 +2,34 @@ import { describe, it, expect } from 'vitest'
 import { estimateMonthlyPay, calculateDayPay } from '@/utils/pay-calculator'
 
 describe('pay-calculator', () => {
-  it('hourly: ước tính tháng = rate × 8 × 26', () => {
-    expect(estimateMonthlyPay({ contractType: 'hourly', rateNormal: 35000 }))
-      .toBe(35000 * 8 * 26)
+  it('official: ước tính tháng = lương cơ bản + phụ cấp trách nhiệm + chuyên cần', () => {
+    expect(estimateMonthlyPay({
+      contractType: 'official',
+      baseSalary: 12000000,
+      allowanceResponsibility: 800000,
+      allowanceAttendance: 500000,
+    })).toBe(13300000)
   })
-  it('daily: ước tính tháng = rate × 26', () => {
-    expect(estimateMonthlyPay({ contractType: 'daily', rateNormal: 300000 }))
-      .toBe(300000 * 26)
+
+  it('probation: ước tính tháng = lương cơ bản + phụ cấp', () => {
+    expect(estimateMonthlyPay({
+      contractType: 'probation',
+      baseSalary: 7000000,
+      allowanceAttendance: 300000,
+    })).toBe(7300000)
   })
-  it('monthly: base + allowance', () => {
-    expect(estimateMonthlyPay({ contractType: 'monthly', baseSalary: 8000000, allowance: 500000 }))
-      .toBe(8500000)
+
+  it('piece_rate: không ước tính lương tháng (trả 0)', () => {
+    expect(estimateMonthlyPay({ contractType: 'piece_rate', ratePerUnit: 150000 })).toBe(0)
   })
-  it('calculateDayPay hourly: giờ thường + OT', () => {
+
+  it('calculateDayPay: HĐ chính thức/thử việc chia 26 công, HĐ khoán trả 0', () => {
     expect(calculateDayPay({
-      contractType: 'hourly', regularHours: 8, overtimeHours: 2,
-      rateNormal: 35000, rateOvertime: 52500,
-    })).toBe(8 * 35000 + 2 * 52500)
+      contractType: 'official',
+      baseSalary: 8000000,
+      allowanceResponsibility: 500000,
+      allowanceAttendance: 0,
+    })).toBe(Math.round(8500000 / 26))
+    expect(calculateDayPay({ contractType: 'piece_rate', baseSalary: 8000000 })).toBe(0)
   })
 })

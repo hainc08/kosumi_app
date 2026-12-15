@@ -59,5 +59,6 @@ export const apiGet = <T>(url: string, config?: object) => http.get(url, config)
 export const apiPost = <T>(url: string, body?: unknown) => http.post(url, body) as unknown as Promise<T>
 export const apiPut = <T>(url: string, body?: unknown) => http.put(url, body) as unknown as Promise<T>
 export const apiPatch = <T>(url: string, body?: unknown) => http.patch(url, body) as unknown as Promise<T>
+export const apiDelete = <T = void>(url: string) => http.delete(url) as unknown as Promise<T>
 
 export default http
