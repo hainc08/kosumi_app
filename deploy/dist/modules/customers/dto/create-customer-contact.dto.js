@@ -12,6 +12,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.CreateCustomerContactDto = void 0;
 const class_validator_1 = require("class-validator");
 class CreateCustomerContactDto {
+    id;
     fullName;
     title;
     phone;
@@ -20,6 +21,11 @@ class CreateCustomerContactDto {
     sortOrder;
 }
 exports.CreateCustomerContactDto = CreateCustomerContactDto;
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsUUID)(),
+    __metadata("design:type", String)
+], CreateCustomerContactDto.prototype, "id", void 0);
 __decorate([
     (0, class_validator_1.IsString)(),
     (0, class_validator_1.IsNotEmpty)(),

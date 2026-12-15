@@ -15,6 +15,36 @@ export type CustomerWithContacts = Customer & {
     quoteCount: number;
     totalContractValue: number;
 };
+export interface CustomerHistory {
+    summary: {
+        projectCount: number;
+        quoteCount: number;
+        revenue: number;
+        pendingTotal: number;
+        lastQuoteDate: string | null;
+    };
+    projects: {
+        id: string;
+        code: string;
+        name: string;
+        status: string;
+        deadline: string;
+        contractValue: number | null;
+        progressPct: number;
+    }[];
+    quotes: {
+        id: string;
+        code: string;
+        title: string;
+        status: string;
+        quoteDate: string;
+        totalAmount: number;
+        projectId: string;
+        projectName: string | null;
+        contactName: string | null;
+    }[];
+}
+export declare function normalizeTaxCode(v: string | null | undefined): string | null;
 export declare class CustomersService {
     private repo;
     private contactRepo;
@@ -25,7 +55,11 @@ export declare class CustomersService {
     findAll(q: QueryCustomerDto): Promise<CustomerWithContacts[]>;
     findOne(id: string): Promise<CustomerWithContacts>;
     private buildContactEntities;
+    private assertTaxCodeUnique;
     create(dto: CreateCustomerDto): Promise<CustomerWithContacts>;
     update(id: string, dto: UpdateCustomerDto): Promise<CustomerWithContacts>;
+    private syncContacts;
+    updateStatus(id: string, status: string): Promise<CustomerWithContacts>;
+    history(id: string): Promise<CustomerHistory>;
     remove(id: string): Promise<void>;
 }
