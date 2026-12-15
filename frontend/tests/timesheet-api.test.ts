@@ -11,14 +11,15 @@ describe('timesheet mock logic', () => {
     expect(availableMonths()).toContain('2026-06')
   })
 
-  it('monthlySummaries gộp đúng ngày công & giờ cho công nhân theo giờ', () => {
+  it('monthlySummaries gộp đúng ngày công, giờ và lương cho nhân viên HĐ chính thức', () => {
     const rows = monthlySummaries({ yearMonth: '2026-06' })
     const w1 = rows.find((r) => r.workerId === 'w-1')!
     expect(w1.totalWorkdays).toBe(10)       // 10 ngày làm
     expect(w1.totalRegularHours).toBe(80)   // 10 * 8h
-    expect(w1.totalOtHours).toBe(6)         // OT 2+2+2
-    // hourly: 80*45000 + 6*67500 = 3.600.000 + 405.000
-    expect(w1.totalPay).toBe(80 * 45000 + 6 * 67500)
+    expect(w1.totalOtHours).toBe(0)
+    // w-1 official: (12.000.000 + 800.000 + 500.000) / 26 * 10 ngày công
+    const dayPay = Math.round((12000000 + 800000 + 500000) / 26)
+    expect(w1.totalPay).toBe(10 * dayPay)
   })
 
   it('công nhân nghỉ phép cả tháng -> 0 ngày công, có ngày nghỉ', () => {
@@ -28,9 +29,9 @@ describe('timesheet mock logic', () => {
     expect(w3.totalLeaveDays).toBe(10)
   })
 
-  it('filter theo siteId và search', () => {
-    expect(monthlySummaries({ yearMonth: '2026-06', siteId: 'site-3' }).every((r) => ['w-6', 'w-7'].includes(r.workerId))).toBe(true)
+  it('filter theo search (mã và tên nhân viên)', () => {
     expect(monthlySummaries({ yearMonth: '2026-06', search: 'CN001' })).toHaveLength(1)
+    expect(monthlySummaries({ yearMonth: '2026-06', search: 'Hùng' }).map((r) => r.workerId)).toEqual(['w-1'])
   })
 
   it('status submitted khi còn ngày chờ duyệt, approve xong -> approved', () => {
@@ -42,10 +43,33 @@ describe('timesheet mock logic', () => {
     expect(entriesFor('w-6', '2026-06').every((e) => e.status === 'approved')).toBe(true)
   })
 
-  it('computeDayPay: HĐ tháng prorate theo 26 công, ngày vắng = 0', () => {
-    const paid = computeDayPay({ contractType: 'monthly', dayType: 'workday', regularHours: 8, overtimeHours: 0, baseSalary: 9000000, allowance: 800000 })
+  it('computeDayPay: HĐ chính thức prorate theo 26 công, ngày vắng = 0, HĐ khoán = 0', () => {
+    const paid = computeDayPay({
+      contractType: 'official',
+      dayType: 'workday',
+      regularHours: 8,
+      overtimeHours: 0,
+      baseSalary: 9000000,
+      allowanceResponsibility: 500000,
+      allowanceAttendance: 300000,
+    })
     expect(paid).toBe(Math.round(9800000 / 26))
-    const absent = computeDayPay({ contractType: 'monthly', dayType: 'absent', regularHours: 0, overtimeHours: 0, baseSalary: 9000000, allowance: 800000 })
+    const absent = computeDayPay({
+      contractType: 'official',
+      dayType: 'absent',
+      regularHours: 0,
+      overtimeHours: 0,
+      baseSalary: 9000000,
+      allowanceResponsibility: 500000,
+      allowanceAttendance: 300000,
+    })
     expect(absent).toBe(0)
+    const piece = computeDayPay({
+      contractType: 'piece_rate',
+      dayType: 'workday',
+      regularHours: 8,
+      overtimeHours: 0,
+    })
+    expect(piece).toBe(0)
   })
 })
