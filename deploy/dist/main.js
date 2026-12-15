@@ -8,8 +8,11 @@ const response_interceptor_1 = require("./common/interceptors/response.intercept
 const logging_interceptor_1 = require("./common/interceptors/logging.interceptor");
 const http_exception_filter_1 = require("./common/filters/http-exception.filter");
 const app_logger_1 = require("./common/logger/app-logger");
+const typeorm_1 = require("typeorm");
+const bootstrap_db_1 = require("./database/bootstrap-db");
 async function bootstrap() {
     const app = await core_1.NestFactory.create(app_module_1.AppModule);
+    await (0, bootstrap_db_1.bootstrapDatabase)(app.get(typeorm_1.DataSource));
     app.setGlobalPrefix('api');
     app.enableCors({ origin: /^http:\/\/localhost:\d+$/, credentials: true });
     app.useGlobalPipes(new common_1.ValidationPipe({ whitelist: true, transform: true }));

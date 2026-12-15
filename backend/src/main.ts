@@ -6,9 +6,12 @@ import { ResponseInterceptor } from './common/interceptors/response.interceptor'
 import { LoggingInterceptor } from './common/interceptors/logging.interceptor'
 import { HttpExceptionFilter } from './common/filters/http-exception.filter'
 import { appLog } from './common/logger/app-logger'
+import { DataSource } from 'typeorm'
+import { bootstrapDatabase } from './database/bootstrap-db'
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule)
+  await bootstrapDatabase(app.get(DataSource))
   app.setGlobalPrefix('api')
   app.enableCors({ origin: /^http:\/\/localhost:\d+$/, credentials: true }) // mọi cổng localhost (vite có thể nhảy 5173/5174/5175...)
   app.useGlobalPipes(new ValidationPipe({ whitelist: true, transform: true }))
